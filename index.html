@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Money Minds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="money-rain" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <section class="page active home-page" id="homePage">
+      <header class="topbar">
+        <div class="brand-mark">₹</div>
+        <button class="ghost-button" id="signInButton">Sign in</button>
+      </header>
+
+      <div class="home-hero">
+        <div class="title-stack">
+          <p class="eyebrow">Fast personal loans</p>
+          <h1>Money Minds</h1>
+          <p class="hero-copy">Choose smarter credit with instant eligibility, simple terms, and clear monthly payments.</p>
+        </div>
+        <div class="city-scene" aria-label="Money falling from buildings">
+          <div class="building building-one"></div>
+          <div class="building building-two"></div>
+          <div class="building building-three"></div>
+          <span class="falling-note note-one">₹</span>
+          <span class="falling-note note-two">$</span>
+          <span class="falling-note note-three">₹</span>
+          <span class="falling-note note-four">₹</span>
+          <span class="falling-note note-five">$</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="page form-page" id="formPage">
+      <div class="panel form-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Create account</p>
+          <h2>Applicant Details</h2>
+        </div>
+        <form id="userForm" class="details-form">
+          <label>
+            User name
+            <input type="text" id="userName" required placeholder="Enter full name" />
+          </label>
+          <label>
+            Password
+            <input type="password" required placeholder="Create password" />
+          </label>
+          <label>
+            Phone number
+            <input type="tel" required pattern="[0-9]{10}" placeholder="10 digit mobile number" />
+          </label>
+          <label>
+            Aadhaar card details
+            <input type="text" required pattern="[0-9 ]{12,14}" placeholder="1234 5678 9012" />
+          </label>
+          <label>
+            PAN card details
+            <input type="text" required pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}" placeholder="ABCDE1234F" />
+          </label>
+          <label class="file-label">
+            Image of user
+            <input type="file" id="userImage" accept="image/*" />
+          </label>
+          <button type="submit" class="primary-button">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page score-page" id="scorePage">
+      <div class="panel score-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Eligibility check</p>
+          <h2>Check CIBIL Score</h2>
+        </div>
+        <div class="score-layout">
+          <label>
+            Enter CIBIL score
+            <input type="number" id="cibilScore" min="300" max="950" placeholder="Example: 760" />
+          </label>
+          <button class="primary-button" id="checkScoreButton">Check loan limit</button>
+          <div class="limit-card" id="limitCard">
+            <span>Allowed loan amount</span>
+            <strong id="loanLimitText">Enter score to check</strong>
+          </div>
+          <label>
+            Enter your loan amount
+            <input type="number" id="loanAmount" min="1" placeholder="Loan amount" disabled />
+          </label>
+          <p class="status-text" id="scoreStatus"></p>
+          <button class="primary-button" id="loanSubmitButton" disabled>Submit loan</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page interest-page" id="interestPage">
+      <div class="panel schedule-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Loan schedule</p>
+          <h2>Your 3 Month Plan</h2>
+        </div>
+        <div class="summary-grid">
+          <div>
+            <span>Loan amount</span>
+            <strong id="summaryLoan"></strong>
+          </div>
+          <div>
+            <span>5% interest</span>
+            <strong id="summaryInterest"></strong>
+          </div>
+          <div>
+            <span>Total payable</span>
+            <strong id="summaryTotal"></strong>
+          </div>
+        </div>
+        <div class="date-row">
+          <p><span>Loan taken date</span><strong id="takenDate"></strong></p>
+          <p><span>Final paying date</span><strong id="finalDate"></strong></p>
+        </div>
+        <div class="terms-list" id="termsList"></div>
+        <button class="primary-button pay-button" id="payLoanButton">Pay loan</button>
+      </div>
+    </section>
+
+    <section class="page payment-page" id="paymentPage">
+      <div class="panel payment-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Payment</p>
+          <h2>Select Payment Option</h2>
+        </div>
+        <div class="payment-options" id="paymentOptions">
+          <button data-pay="Paytm">Paytm</button>
+          <button data-pay="PhonePe">PhonePe</button>
+          <button data-pay="GPay">GPay</button>
+          <button data-pay="SuperMoney">SuperMoney</button>
+          <button data-pay="Debit card">Debit card</button>
+        </div>
+        <p class="status-text" id="paymentStatus"></p>
+      </div>
+    </section>
+
+    <section class="page thanks-page" id="thanksPage">
+      <div class="thanks-message">
+        <div class="coin-burst">₹</div>
+        <h2>Thank you, Money Minds</h2>
+        <p>Your payment is done successfully.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
